@@ -168,7 +168,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
         <?php if (!empty($user['photo'])): ?>
             <img src="../../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile Photo">
         <?php else: ?>
-            <img src="https://via.placeholder.com/150?text=User" alt="Profile Photo">
+            <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="Profile Photo">
         <?php endif; ?>
 
         <h2><?= htmlspecialchars($user['name']) ?></h2>

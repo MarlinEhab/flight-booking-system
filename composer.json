@@ -1,0 +1,12 @@
+{
+    "name": "msq/flight-booking-system",
+    "description": "empty",
+    "autoload": {
+        "psr-4": {
+            "Msq\\FlightBookingSystem\\": "src/"
+        }
+    },
+    "require": {
+        "vlucas/phpdotenv": "^5.6"
+    }
+}

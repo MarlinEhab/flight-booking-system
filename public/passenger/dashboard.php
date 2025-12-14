@@ -59,7 +59,7 @@ $completedFlights = $stmtCompleted->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .card {
-        background:white; padding:25px; border-radius:12px;
+        background:white; padding:25px; border-radius:12px; margin:8px;
         box-shadow:0 4px 20px rgba(0,0,0,0.1);
     }
 
@@ -88,7 +88,7 @@ $completedFlights = $stmtCompleted->fetchAll(PDO::FETCH_ASSOC);
 
     .quick-links {
         display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
-        margin-bottom:30px;
+         margin:  15px 10px;
     }
 
     .quick-card {
@@ -140,7 +140,7 @@ $completedFlights = $stmtCompleted->fetchAll(PDO::FETCH_ASSOC);
                 <?php if (!empty($user['photo'])): ?>
                     <img src="../../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile">
                 <?php else: ?>
-                    <img src="https://via.placeholder.com/110?text=User" alt="Profile">
+                    <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="Profile">
                 <?php endif; ?>
 
                 <div>

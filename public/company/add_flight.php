@@ -91,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php elseif ($success): ?>
         <div class="success">Flight created successfully.</div>
+        <?php header("location: dashboard.php"); exit; ?>
     <?php endif; ?>
 
     <form method="post">

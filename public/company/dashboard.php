@@ -92,6 +92,7 @@ $flights = $stmtFlights->fetchAll(PDO::FETCH_ASSOC);
     .completed { background: #4caf50; }
     .cancelled { background: #cc0000; }
     .small { font-size: 0.9em; color: #666; }
+    .flight-list {overflow-x:auto}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@ $flights = $stmtFlights->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
-    <div class="card">
+    <div class="card flight-list">
         <h2>Flights</h2>
         <?php if (empty($flights)): ?>
             <p class="small">No flights yet. Use “Add New Flight” to create one.</p>

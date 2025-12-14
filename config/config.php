@@ -1,5 +1,12 @@
 <?php
 // Show all errors during development
+
+require __Dir__ . '\\..\\vendor\\autoload.php';
+use Dotenv\Dotenv;
+
+$dotenv = Dotenv::createImmutable(__DIR__ . '/../');
+$dotenv->load();
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -10,10 +17,10 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Database connection
-$host = "localhost";
-$db   = "flight_system";
-$user = "root";
-$pass = "mora2004"; 
+$host = $_ENV['DB_HOST'] ?? "localhost";
+$db   = $_ENV['DB_NAME'] ??"flight_system";
+$user = $_ENV['DR_USER'] ?? "root";
+$pass = $_ENV['DB_PASS'] ?? ""; 
 $dsn  = "mysql:host=$host;dbname=$db;charset=utf8mb4";
 
 try {
