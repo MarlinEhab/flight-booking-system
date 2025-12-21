@@ -2,6 +2,7 @@
 // Show all errors during development
 
 require __Dir__ . '\\..\\vendor\\autoload.php';
+
 use Dotenv\Dotenv;
 
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../');
@@ -18,9 +19,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Database connection
 $host = $_ENV['DB_HOST'] ?? "localhost";
-$db   = $_ENV['DB_NAME'] ??"flight_system";
-$user = $_ENV['DR_USER'] ?? "root";
-$pass = $_ENV['DB_PASS'] ?? ""; 
+$db   = $_ENV['DB_NAME'] ?? "flight_system";
+$user = $_ENV['DB_USER'] ?? "root";
+$pass = $_ENV['DB_PASS'] ?? "";
 $dsn  = "mysql:host=$host;dbname=$db;charset=utf8mb4";
 
 try {
