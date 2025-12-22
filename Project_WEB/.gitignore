@@ -1,0 +1,15 @@
+vendor/
+.env
+.DS_Store
+Thumbs.db
+*.log
+uploads/*
+!uploads/.gitkeep
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.htpasswd
+composer.phar
+.phpunit.result.cache

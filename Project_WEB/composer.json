@@ -1,0 +1,7 @@
+{
+    "name": "flight-booking/project-web",
+    "description": "Flight Booking System with MongoDB",
+    "require": {
+        "mongodb/mongodb": "^1.15"
+    }
+}
