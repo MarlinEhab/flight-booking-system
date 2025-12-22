@@ -1,12 +1,13 @@
 {
     "name": "msq/flight-booking-system",
-    "description": "empty",
+    "description": "Flight booking system with MongoDB support",
     "autoload": {
         "psr-4": {
             "Msq\\FlightBookingSystem\\": "src/"
         }
     },
     "require": {
-        "vlucas/phpdotenv": "^5.6"
+        "vlucas/phpdotenv": "^5.6",
+        "mongodb/mongodb": "^1.19 || ^2.0"
     }
 }
