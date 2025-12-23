@@ -4,6 +4,7 @@
 require __Dir__ . '\\..\\vendor\\autoload.php';
 
 use Dotenv\Dotenv;
+use MongoDB\Client;
 
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
@@ -17,17 +18,19 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Database connection
-$host = $_ENV['DB_HOST'] ?? "localhost";
-$db   = $_ENV['DB_NAME'] ?? "flight_system";
-$user = $_ENV['DB_USER'] ?? "root";
-$pass = $_ENV['DB_PASS'] ?? "";
-$dsn  = "mysql:host=$host;dbname=$db;charset=utf8mb4";
+// MongoDB connection
+$mongoUri = $_ENV['MONGODB_URI'] ?? "mongodb://localhost:27017";
+$dbName   = $_ENV['MONGODB_DATABASE'] ?? "flight_system";
 
 try {
-    $pdo = new PDO($dsn, $user, $pass, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
+    $mongoClient = new Client($mongoUri);
+    $db = $mongoClient->selectDatabase($dbName);
+
+    // Collections
+    $usersCollection = $db->users;
+    $flightsCollection = $db->flights;
+    $passengerFlightsCollection = $db->passenger_flights;
+    $messagesCollection = $db->messages;
 } catch (Exception $e) {
     die("Database connection failed: " . $e->getMessage());
 }
@@ -36,6 +39,12 @@ try {
 $helpers = __DIR__ . '/../core/helpers.php';
 if (file_exists($helpers)) {
     require_once $helpers;
+}
+
+// Load MongoDB helper functions
+$mongoHelpers = __DIR__ . '/../core/mongodb_helpers.php';
+if (file_exists($mongoHelpers)) {
+    require_once $mongoHelpers;
 }
 
 // Load authentication system (if file exists)
