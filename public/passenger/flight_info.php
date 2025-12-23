@@ -42,10 +42,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'created_at' => mongoNow()
                 ]);
 
-                // Deduct balance
+                // Deduct balance from passenger
                 $usersCollection->updateOne(
                     ['_id' => toObjectId($passenger_id)],
                     ['$inc' => ['account_balance' => -(float)$flight['fees']]]
+                );
+
+                // Add balance to company
+                $usersCollection->updateOne(
+                    ['_id' => toObjectId($flight['company_id'])],
+                    ['$inc' => ['account_balance' => (float)$flight['fees']]]
                 );
 
                 $success = "Flight booked successfully!";

@@ -35,22 +35,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_flight'])) {
         $errors[] = 'Flight is already cancelled.';
     } else {
         try {
-            // Get passengers to refund
-            $passengersCursor = $passengerFlightsCollection->find([
+            // Get only registered passengers who paid via account
+            $paidPassengersCursor = $passengerFlightsCollection->find([
                 'flight_id' => $flight_id,
-                'status' => ['$in' => ['registered', 'pending']]
+                'status' => 'registered'
             ]);
 
-            // Refund passengers
+            // Refund only passengers who actually paid
             $refundAmount = (float)$flight['fees'];
-            foreach ($passengersCursor as $booking) {
+            $totalRefunded = 0;
+            foreach ($paidPassengersCursor as $booking) {
                 $usersCollection->updateOne(
                     ['_id' => toObjectId($booking['passenger_id'])],
                     ['$inc' => ['account_balance' => $refundAmount]]
                 );
+                $totalRefunded += $refundAmount;
             }
 
-            // Update bookings to cancelled
+            // Deduct total refunded amount from company
+            if ($totalRefunded > 0) {
+                $usersCollection->updateOne(
+                    ['_id' => toObjectId($company_id)],
+                    ['$inc' => ['account_balance' => -(float)$totalRefunded]]
+                );
+            }
+
+            // Update all bookings to cancelled (both registered and pending)
             $passengerFlightsCollection->updateMany(
                 [
                     'flight_id' => $flight_id,

@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $hash = password_hash($password, PASSWORD_DEFAULT);
 
-            $usersCollection->insertOne([
+            $result = $usersCollection->insertOne([
                 'type' => $type,
                 'name' => $name,
                 'email' => $email,
@@ -43,6 +43,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'account_balance' => 0.00,
                 'created_at' => mongoNow()
             ]);
+
+            if ($type === 'passenger') {
+                $newUser = $usersCollection->findOne(['email' => $email]);
+                $newUser = mongoDocToArray($newUser);
+
+                $_SESSION['user_id'] = $newUser['id'];
+                $_SESSION['user_type'] = $newUser['type'];
+                $_SESSION['user_name'] = $newUser['name'];
+
+                header("Location: passenger/edit_profile.php");
+                exit;
+            }
 
             $success = true;
         }

@@ -20,9 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address = trim($_POST['address']);
     $location = trim($_POST['location']);
     $bio = trim($_POST['bio']);
+    $account_balance = trim($_POST['account_balance']);
 
     if ($name === '') $errors[] = "Name is required.";
     if ($email === '') $errors[] = "Email is required.";
+
+    if ($account_balance === '' || !is_numeric($account_balance)) {
+        $errors[] = "Account balance must be a valid number.";
+    } elseif ($account_balance < 0) {
+        $errors[] = "Account balance must be positive.";
+    }
 
     // Handle photo upload
     $photoName = $user['photo'];
@@ -51,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'location' => $location,
                 'bio' => $bio,
                 'photo' => $photoName,
-                'passport_img' => $passportName
+                'passport_img' => $passportName,
+                'account_balance' => (float)$account_balance
             ]]
         );
 
@@ -230,22 +238,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="form-row">
                 <label>Phone</label>
-                <input type="text" name="tel" value="<?= htmlspecialchars($user['tel']) ?>">
+                <input type="text" name="tel" value="<?= htmlspecialchars($user['tel'] ?? '') ?>">
             </div>
 
             <div class="form-row">
                 <label>Address</label>
-                <input type="text" name="address" value="<?= htmlspecialchars($user['address']) ?>">
+                <input type="text" name="address" value="<?= htmlspecialchars($user['address'] ?? '') ?>">
             </div>
 
             <div class="form-row">
                 <label>Location</label>
-                <input type="text" name="location" value="<?= htmlspecialchars($user['location']) ?>">
+                <input type="text" name="location" value="<?= htmlspecialchars($user['location'] ?? '') ?>">
             </div>
 
             <div class="form-row">
                 <label>Bio</label>
-                <textarea name="bio"><?= htmlspecialchars($user['bio']) ?></textarea>
+                <textarea name="bio"><?= htmlspecialchars($user['bio'] ?? '') ?></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>Account Balance</label>
+                <input type="number" step="0.01" min="0" name="account_balance" value="<?= htmlspecialchars($user['account_balance']) ?>" required>
             </div>
 
             <button class="btn" type="submit">Save Changes</button>
