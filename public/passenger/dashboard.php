@@ -66,12 +66,23 @@ usort($completedFlights, function ($a, $b) {
         .header {
             background: #003366;
             color: white;
-            padding: 25px;
-            font-size: 1.8em;
-            font-weight: bold;
-            text-align: center;
-            letter-spacing: 1px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+        .header-title {
+            font-size: 1.6em;
+            font-weight: bold;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
 
         .container {
             width: 90%;
@@ -195,7 +206,12 @@ usort($completedFlights, function ($a, $b) {
 
 <body>
 
-    <div class="header">Passenger Dashboard</div>
+    <div class="header">
+        <div class="header-title"> Passenger Dashboard</div>
+        <div class="header-right">
+            <a href="../logout.php">Logout</a>
+        </div>
+    </div>
 
     <div class="container">
 
@@ -206,7 +222,7 @@ usort($completedFlights, function ($a, $b) {
             <div class="card">
                 <div class="profile-box">
                     <?php if (!empty($user['photo'])): ?>
-                        <img src="../../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile">
+                        <img src="/../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile">
                     <?php else: ?>
                         <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="Profile">
                     <?php endif; ?>

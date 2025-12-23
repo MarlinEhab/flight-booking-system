@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_FILES['photo']['name'])) {
         $ext = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
         $photoName = "photo_" . $passenger_id . "." . $ext;
-        move_uploaded_file($_FILES['photo']['tmp_name'], __DIR__ . "/../../uploads/" . $photoName);
+        move_uploaded_file($_FILES['photo']['tmp_name'], __DIR__ . "/../uploads/" . $photoName);
     }
 
     // Handle passport upload
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_FILES['passport_img']['name'])) {
         $ext = pathinfo($_FILES['passport_img']['name'], PATHINFO_EXTENSION);
         $passportName = "passport_" . $passenger_id . "." . $ext;
-        move_uploaded_file($_FILES['passport_img']['tmp_name'], __DIR__ . "/../../uploads/" . $passportName);
+        move_uploaded_file($_FILES['passport_img']['tmp_name'], __DIR__ . "/../uploads/" . $passportName);
     }
 
     if (empty($errors)) {
@@ -192,6 +192,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         <?php elseif ($success): ?>
             <div class="success">Profile updated successfully.</div>
+            <?php redirect("/passenger/passenger_profile.php")
+            ?>
         <?php endif; ?>
 
         <form method="post" enctype="multipart/form-data">
@@ -199,7 +201,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-row">
                 <label>Profile Photo</label>
                 <?php if (!empty($user['photo'])): ?>
-                    <img class="photo-preview" src="../../uploads/<?= htmlspecialchars($user['photo']) ?>">
+                    <img class="photo-preview" src="/../uploads/<?= htmlspecialchars($user['photo']) ?>">
                 <?php else: ?>
                     <img class="photo-preview" src="https://via.placeholder.com/120?text=User">
                 <?php endif; ?>
@@ -209,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-row">
                 <label>Passport Image</label>
                 <?php if (!empty($user['passport_img'])): ?>
-                    <img class="passport-preview" src="../../uploads/<?= htmlspecialchars($user['passport_img']) ?>">
+                    <img class="passport-preview" src="/../uploads/<?= htmlspecialchars($user['passport_img']) ?>">
                 <?php else: ?>
                     <img class="passport-preview" src="https://via.placeholder.com/180x120?text=Passport">
                 <?php endif; ?>

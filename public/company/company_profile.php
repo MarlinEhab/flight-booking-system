@@ -165,7 +165,7 @@ $flights = mongoDocsToArray(iterator_to_array($flightsCursor));
 
             <div class="profile-top">
                 <?php if (!empty($company['logo_img'])): ?>
-                    <img src="../../uploads/<?= htmlspecialchars($company['logo_img']) ?>" alt="Logo">
+                    <img src="/../uploads/<?= htmlspecialchars($company['logo_img']) ?>" alt="Logo">
                 <?php else: ?>
                     <img src="https://via.placeholder.com/100?text=Logo" alt="Logo">
                 <?php endif; ?>

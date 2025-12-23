@@ -31,6 +31,22 @@ if ($from !== '' && $to !== '') {
         $flights[] = $flightArray;
     }
 }
+else {
+    $flightsCursor = $flightsCollection->find(
+        ['status' => 'pending'],
+        ['sort' => ['start_time' => 1]]
+    );
+
+    $flights = [];
+    foreach ($flightsCursor as $flight) {
+        $flightArray = mongoDocToArray($flight);
+
+        $company = $usersCollection->findOne(['_id' => toObjectId($flightArray['company_id'])]);
+        $flightArray['company_name'] = $company ? $company['name'] : 'Unknown';
+
+        $flights[] = $flightArray;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -79,6 +95,7 @@ if ($from !== '' && $to !== '') {
             border-radius: 6px;
             border: 1px solid #ccc;
             margin-bottom: 15px;
+            box-sizing: border-box;
         }
 
         .btn {
@@ -140,7 +157,7 @@ if ($from !== '' && $to !== '') {
             </form>
         </div>
 
-        <?php if ($from !== '' && $to !== ''): ?>
+        <?php if (!empty($flights)): ?>
             <div class="card">
                 <h3 style="color:#003366;margin-top:0;">Available Flights</h3>
 

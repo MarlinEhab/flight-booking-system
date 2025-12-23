@@ -90,6 +90,9 @@ if (!empty($selected_company_id)) {
     <meta charset="UTF-8">
     <title>Messages</title>
     <style>
+        *, *::after ,*::before{
+        box-sizing: border-box;
+        }
         body {
             margin: 0;
             padding: 0;

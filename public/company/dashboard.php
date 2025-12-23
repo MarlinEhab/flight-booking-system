@@ -206,8 +206,10 @@ foreach ($flightsCursor as $flight) {
         }
 
         .small {
-            font-size: 0.9em;
-            color: #666;
+            font-size   :1.3rem;
+            color       :#666;
+            line-height :2.5rem;
+            margin-left :5%;
         }
 
         .flight-list {
@@ -233,7 +235,7 @@ foreach ($flightsCursor as $flight) {
             <div class="card">
                 <div class="company-header">
                     <?php if (!empty($company['logo_img'])): ?>
-                        <img src="../../uploads/<?= htmlspecialchars($company['logo_img']) ?>" alt="Logo">
+                        <img src="/../uploads/<?= htmlspecialchars($company['logo_img']) ?>" alt="Logo">
                     <?php else: ?>
                         <img src="https://via.placeholder.com/80?text=Logo" alt="Logo">
                     <?php endif; ?>

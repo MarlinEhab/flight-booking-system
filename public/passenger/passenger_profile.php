@@ -166,7 +166,7 @@ $user = mongoDocToArray($user);
         <!-- LEFT COLUMN -->
         <div class="profile-card">
             <?php if (!empty($user['photo'])): ?>
-                <img src="../../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile Photo">
+                <img src="/../uploads/<?= htmlspecialchars($user['photo']) ?>" alt="Profile Photo">
             <?php else: ?>
                 <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="Profile Photo">
             <?php endif; ?>
@@ -181,7 +181,10 @@ $user = mongoDocToArray($user);
 
         <!-- RIGHT COLUMN -->
         <div class="info-card">
-            <h3>Personal Information</h3>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                <h3>Personal Information</h3>
+                <a href="edit_profile.php" class="btn">Edit Profile</a>
+            </div>
 
             <div class="info-grid">
                 <div class="label">Email</div>

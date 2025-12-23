@@ -1,4 +1,7 @@
 <?php
+ini_set('display_errors',1);
+ini_set('display_startup_errors',1);
+error_reporting(E_ALL);
 require_once '../../config/config.php';
 require_once '../../auth/company_only.php';
 require_once '../../core/helpers.php';
@@ -7,7 +10,7 @@ require_once '../../core/mongodb_helpers.php';
 $userId = $_SESSION['user_id'];
 $company = $usersCollection->findOne(['_id' => toObjectId($userId)]);
 if (!$company) {
-    redirect('/public/login.php');
+    redirect('/login.php');
 }
 $company = mongoDocToArray($company);
 
@@ -15,6 +18,7 @@ $company = mongoDocToArray($company);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $tel = trim($_POST['tel'] ?? '');
+    $bio = trim($_POST['bio'] ?? '');
     $address = trim($_POST['address'] ?? '');
     $location = trim($_POST['location'] ?? '');
     $password = trim($_POST['password'] ?? '');
@@ -36,14 +40,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $ext = pathinfo($_FILES['logo']['name'], PATHINFO_EXTENSION);
             $filename = 'logo_' . $userId . '_' . time() . '.' . $ext;
-            $uploadPath = '../../uploads/' . $filename;
+            $uploadPath = '../uploads/' . $filename;
 
             if (move_uploaded_file($_FILES['logo']['tmp_name'], $uploadPath)) {
                 $logoPath = $filename;
 
                 // Delete old logo if exists
-                if (!empty($company['logo_img']) && file_exists('../../uploads/' . $company['logo_img'])) {
-                    unlink('../../uploads/' . $company['logo_img']);
+                if (!empty($company['logo_img']) && file_exists('/../uploads/' . $company['logo_img'])) {
+                    unlink('/../uploads/' . $company['logo_img']);
                 }
             } else {
                 $errors[] = "Failed to upload logo";
@@ -57,7 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'name' => $name,
                 'tel' => $tel,
                 'address' => $address,
-                'location' => $location
+                'location' => $location,
+                'bio' => $bio
             ];
 
             if ($logoPath) {
@@ -75,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
 
             $_SESSION['success'] = "Profile updated successfully";
-            redirect('/public/company/company_profile.php');
+            redirect('/company/company_profile.php');
         } catch (Exception $e) {
             $errors[] = "Error updating profile: " . $e->getMessage();
         }
@@ -85,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = "Edit Company Profile";
 ob_start();
 ?>
-
+<div class="header">Edit Company Profile</div>
 <div class="dashboard-container">
     <div class="main-content">
         <?php if (isset($errors) && count($errors) > 0): ?>
@@ -97,23 +102,32 @@ ob_start();
         <?php endif; ?>
 
         <div class="card">
-            <h2 style="color: #003366; margin-bottom: 20px;">Edit Company Profile</h2>
+            <h2 class="Title" style="color: #003366; margin-bottom: 20px;">Edit Your Company Profile</h2>
 
             <form method="POST" enctype="multipart/form-data">
                 <div class="form-group">
-                    <label for="name">Company Name *</label>
+                    <label for="name" class="required">Company Name</label>
                     <input type="text" id="name" name="name" value="<?= htmlspecialchars($company['name']) ?>" required>
                 </div>
 
                 <div class="form-group">
                     <label for="logo">Company Logo</label>
-                    <?php if (!empty($company['logo_img'])): ?>
-                        <div style="margin-bottom: 10px;">
-                            <img src="../../uploads/<?= htmlspecialchars($company['logo_img']) ?>" alt="Current Logo" style="max-width: 150px; border: 1px solid #ddd; padding: 5px;">
-                        </div>
-                    <?php endif; ?>
+
+                    <div style="margin-bottom: 10px;">
+                        <img
+                            id="logoPreview"
+                            src="<?= !empty($company['logo_img']) ? '/../uploads/' . htmlspecialchars($company['logo_img']) : '' ?>"
+                            alt="Logo Preview"
+                            style="max-width: 150px; border: 1px solid #ddd; padding: 5px; display: <?= !empty($company['logo_img']) ? 'block' : 'none' ?>;"
+                        >
+                    </div>
+
                     <input type="file" id="logo" name="logo" accept="image/*">
                     <small>JPG, PNG, or GIF (max 5MB)</small>
+                </div>
+                <div class="form-group">
+                    <label for="Bio">Bio</label>
+                    <textarea id="bio" name="bio" rows="4"><?= htmlspecialchars($company['bio'] ?? '') ?></textarea>
                 </div>
 
                 <div class="form-group">
@@ -146,8 +160,27 @@ ob_start();
 </div>
 
 <style>
+    body{
+        background: #eef3f7;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+    }
+    .header {
+        background: #003366;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.6em;
+        font-weight: bold;
+    }
+
+    .Title,
+    .form-actions{
+      padding-left: 1rem;
+    }
     .form-group {
         margin-bottom: 15px;
+        margin-left: 1.5rem;
     }
 
     .form-group label {
@@ -167,10 +200,16 @@ ob_start();
         border-radius: 4px;
         box-sizing: border-box;
     }
+    #bio{
+        width:100%;
+    }
 
     .form-group small {
+        display: inline-block;
         color: #666;
         font-size: 12px;
+        margin-left: 1.2rem;
+        margin-top:.2rem;
     }
 
     .alert {
@@ -198,9 +237,40 @@ ob_start();
     .btn:hover {
         background: #002244;
     }
-</style>
+    .card {
+        background: white;
+        margin:30px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+    .required::after{
+        content:"*";
+        color:red;
+        margin-left:3px;
+    }
 
-<?php
-$content = ob_get_clean();
-include '../../core/layout.php';
-?>
+</style>
+    <!-- script to show image preview-->
+<script>
+document.getElementById('logo').addEventListener('change', function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        e.target.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (event) {
+        const preview = document.getElementById('logoPreview');
+        preview.src = event.target.result;
+        preview.style.display = 'block';
+    };
+
+    reader.readAsDataURL(file);
+});
+</script>
+
